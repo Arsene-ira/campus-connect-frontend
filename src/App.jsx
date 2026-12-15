@@ -6,6 +6,8 @@ import ServiceTypePage from "./pages/ServiceTypePage";
 import KioskPage from "./pages/KioskPage";
 import StudentPage from "./pages/StudentPage";
 import VendorPage from "./pages/VendorPage";
+import VendorDetailPage from "./pages/VendorDetailPage";
+
 export default function App() {
   return (
     <Routes>
@@ -16,6 +18,7 @@ export default function App() {
         <Route path="kiosks" element={<KioskPage />} />
         <Route path="students" element={<StudentPage />} />
         <Route path="vendors" element={<VendorPage />} />
+        <Route path="vendors/:id" element={<VendorDetailPage />} />
       </Route>
     </Routes>
   );
