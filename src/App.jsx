@@ -7,6 +7,7 @@ import KioskPage from "./pages/KioskPage";
 import StudentPage from "./pages/StudentPage";
 import VendorPage from "./pages/VendorPage";
 import VendorDetailPage from "./pages/VendorDetailPage";
+import ServiceOrderPage from "./pages/ServiceOrderPage";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="students" element={<StudentPage />} />
         <Route path="vendors" element={<VendorPage />} />
         <Route path="vendors/:id" element={<VendorDetailPage />} />
+        <Route path="service-orders" element={<ServiceOrderPage />} />
       </Route>
     </Routes>
   );
