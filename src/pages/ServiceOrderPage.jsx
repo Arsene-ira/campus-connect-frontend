@@ -3,6 +3,8 @@ import { Link } from "react-router";
 import {
   getAllServiceOrders,
   getServiceOrdersByStatus,
+  changeServiceOrderStatus,
+  deleteServiceOrder,
 } from "../services/serviceOrderService";
 import { readError } from "../api/api";
 
@@ -13,11 +15,18 @@ const statusColors = {
   DECLINED: "red",
 };
 
+// which buttons each status gets; DELIVERED and DECLINED are missing on purpose
+const nextStatuses = {
+  REQUESTED: ["ACCEPTED", "DECLINED"],
+  ACCEPTED: ["DELIVERED", "DECLINED"],
+};
+
 export default function ServiceOrderPage() {
   const [orders, setOrders] = useState([]);
   const [status, setStatus] = useState("All");
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [message, setMessage] = useState(null); // { text, ok }
 
   function loadOrders() {
     setLoading(true);
@@ -40,9 +49,32 @@ export default function ServiceOrderPage() {
     loadOrders();
   }, [status]);
 
+  function handleStatus(id, newStatus) {
+    changeServiceOrderStatus(id, newStatus)
+      .then((res) => {
+        setMessage({ text: res.data, ok: true });
+        loadOrders();
+      })
+      .catch((err) => setMessage({ text: readError(err), ok: false }));
+  }
+
+  function handleDelete(id) {
+    if (!window.confirm("Delete this service order?")) return;
+    deleteServiceOrder(id)
+      .then((res) => {
+        setMessage({ text: res.data, ok: true });
+        loadOrders();
+      })
+      .catch((err) => setMessage({ text: readError(err), ok: false }));
+  }
+
   return (
     <div>
       <h2>Service orders</h2>
+
+      {message && (
+        <p className={message.ok ? "msg-ok" : "msg-err"}>{message.text}</p>
+      )}
 
       <p>
         <select value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -72,6 +104,7 @@ export default function ServiceOrderPage() {
               <th>Description</th>
               <th>Price</th>
               <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -90,6 +123,14 @@ export default function ServiceOrderPage() {
                   style={{ color: statusColors[o.status], fontWeight: "bold" }}
                 >
                   {o.status}
+                </td>
+                <td>
+                  {(nextStatuses[o.status] || []).map((s) => (
+                    <button key={s} onClick={() => handleStatus(o.id, s)}>
+                      {s}
+                    </button>
+                  ))}
+                  <button onClick={() => handleDelete(o.id)}>Delete</button>
                 </td>
               </tr>
             ))}
