@@ -8,6 +8,7 @@ import StudentPage from "./pages/StudentPage";
 import VendorPage from "./pages/VendorPage";
 import VendorDetailPage from "./pages/VendorDetailPage";
 import ServiceOrderPage from "./pages/ServiceOrderPage";
+import ServiceOrderFormPage from "./pages/ServiceOrderFormPage";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="vendors" element={<VendorPage />} />
         <Route path="vendors/:id" element={<VendorDetailPage />} />
         <Route path="service-orders" element={<ServiceOrderPage />} />
+        <Route path="service-orders/new" element={<ServiceOrderFormPage />} />
       </Route>
     </Routes>
   );
