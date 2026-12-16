@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
 import {
   getAllStudents,
   createStudent,
@@ -195,7 +196,14 @@ export default function StudentPage() {
                 <td>{s.phone}</td>
                 <td>
                   <button onClick={() => handleEdit(s)}>Edit</button>
-                  <button onClick={() => handleDelete(s.id)}>Delete</button>
+                  <button onClick={() => handleDelete(s.id)}>
+                    Delete
+                  </button>{" "}
+                  <Link
+                    to={"/students/" + s.studentNumber + "/service-reviews"}
+                  >
+                    History
+                  </Link>
                 </td>
               </tr>
             ))}
